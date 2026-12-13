@@ -1,3 +1,4 @@
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image
@@ -41,7 +42,7 @@ def main():
                 original_size = source.size
 
             cutout_bytes = remove(input_path.read_bytes(), session=session)
-            with Image.open(__import__("io").BytesIO(cutout_bytes)) as cutout:
+            with Image.open(BytesIO(cutout_bytes)) as cutout:
                 subject = cutout.convert("RGBA")
 
             if subject.size != original_size:
